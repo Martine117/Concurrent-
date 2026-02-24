@@ -1,0 +1,47 @@
+Amdahl's Law Speedup Table
+========================================
+Parallel %  2 cores     4 cores     8 cores     16 cores    ∞ cores
+50          %1.33        1.60        1.78        1.88        2.00
+75          %1.60        2.29        2.91        3.37        4.00
+90          %1.82        3.08        4.71        6.40        10.00
+95          %1.90        3.48        5.93        9.14        20.00
+
+
+
+
+### Amdahl’s Law
+Amdahl’s Law states that the maximum speedup of a parallel program is limited by the portion of the program that must execute sequentially (the serial fraction).
+If P is the parallel portion of the workload, then even with infinite cores, the maximum speedup is:
+
+Speedup_max = 1 / (1 - P)
+
+For example:
+- If 90% of the program is parallelizable, the maximum speedup is 10×.
+- If 95% is parallelizable, the maximum speedup is 20×.
+- If 50% is parallelizable, the maximum speedup is only 2×.
+
+This means scaling eventually plateaus.
+
+### Connection to My Measurements
+From Lecture 2:
+
+- Pool 5 → 45.47 req/s
+- Pool 10 → 90.27 req/s
+- Pool 50 → 403.17 req/s
+
+Relative to pool 5, pool 50 achieved roughly:
+403.17 / 45.47 ≈ 8.87× speedup
+This is close to the 10× theoretical limit predicted for a system that is about 90% parallelizable.
+This indicates that although the server scales well, there is still a serial portion and overhead that prevent unlimited scaling.
+
+### Why Scaling Eventually Stops
+Even if the thread pool size keeps increasing:
+
+- The serial fraction remains.
+- Context switching overhead increases.
+- Thread scheduling overhead increases.
+- Memory contention increases.
+- Synchronization costs increase.
+
+Therefore, adding more threads eventually gives diminishing returns.
+This behavior is consistent with Amdahl’s Law.
